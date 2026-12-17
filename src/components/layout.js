@@ -3,7 +3,7 @@ import { Link } from "gatsby"
 import { rhythm, scale } from "../utils/typography"
 import { defineCustomElements as deckDeckGoHighlightElement } from "@deckdeckgo/highlight-code/dist/loader"
 
-const Layout = ({ location, title, children, style }) => {
+const Layout = ({ location, title, children, style, hideNav = false }) => {
   deckDeckGoHighlightElement()
   const rootPath = `${__PATH_PREFIX__}/`
   let header
@@ -64,9 +64,11 @@ const Layout = ({ location, title, children, style }) => {
     >
       <header>
         {header}
-        <nav className="site-nav" aria-label="사이트 메뉴">
-          <Link to="/news/">뉴스</Link>
-        </nav>
+        {!hideNav && (
+          <nav className="site-nav" aria-label="사이트 메뉴">
+            <Link to="/news/">뉴스</Link>
+          </nav>
+        )}
       </header>
       <main className="link-title">{children}</main>
     </div>

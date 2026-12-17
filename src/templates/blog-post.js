@@ -7,6 +7,12 @@ import Layout from "../components/layout"
 import SEO from "../components/seo"
 import { rhythm, scale } from "../utils/typography"
 
+const TAG_CLASS = {
+  기술: "tag-tech",
+  잡담: "tag-talk",
+  후기: "tag-review",
+}
+
 const BlogPostTemplate = ({ data, pageContext, location }) => {
   const post = data.markdownRemark
   const siteTitle = data.site.siteMetadata.title
@@ -21,7 +27,7 @@ const BlogPostTemplate = ({ data, pageContext, location }) => {
   }
 
   return (
-    <Layout location={location} title={siteTitle}>
+    <Layout location={location} title={siteTitle} hideNav>
       <SEO
         title={post.frontmatter.title}
         description={post.frontmatter.description || post.excerpt}
@@ -36,13 +42,33 @@ const BlogPostTemplate = ({ data, pageContext, location }) => {
           >
             {post.frontmatter.title}
           </h1>
+          {post.frontmatter.description && (
+            <p
+              style={{
+                ...scale(1 / 5),
+                color: `#6e6e73`,
+                marginTop: rhythm(1 / 3),
+                marginBottom: rhythm(1 / 3),
+              }}
+            >
+              {post.frontmatter.description}
+            </p>
+          )}
           <p
+            className="post-meta"
             style={{
               ...scale(-1 / 5),
-              display: `block`,
               marginBottom: rhythm(1),
             }}
           >
+            {post.frontmatter.category && (
+              <span
+                className={`post-tag ${TAG_CLASS[post.frontmatter.category] ||
+                  ""}`}
+              >
+                {post.frontmatter.category}
+              </span>
+            )}
             {post.frontmatter.date}
           </p>
         </header>
@@ -105,6 +131,7 @@ export const pageQuery = graphql`
         title
         date(formatString: "MMMM DD, YYYY")
         description
+        category
       }
     }
   }
